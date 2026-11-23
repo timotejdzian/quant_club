@@ -42,6 +42,7 @@ var EVENTS = [
   //   location: "VŠE, místnost NB 350", description: "Zahájení nového semestru." },
   //
   { date: "2026-11-26", title: "Wincent workshop" },
+  { date: "2026-12-10", title: "Ematiq přednáška", titleEn: "Ematiq lecture" },
 ];
 
 /* Zobrazí se pod seznamem akcí, pokud nějaké jsou */
