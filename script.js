@@ -79,7 +79,6 @@ var I18N_EN = {
   "hero.ctaEvents": "Upcoming events",
   "hero.nov17quote": "“Who, if not us? When, if not now?”",
   "hero.nov17": "Students, November 1989 · International Students' Day",
-  "hero.xmas": "Merry Christmas",
   "hero.newyear": "Happy New Year!",
 
   "about.eyebrow": "About",
@@ -961,8 +960,6 @@ function monteCarlo(box, pointerEl, before) {
   var STEP = 6, GROW = 190, LIFE = 9, EVERY = 0.07, MAX = 260, BIN = 9;   // GROW = px/s a path draws at
   var INK = "233, 235, 241", LAV = "200, 188, 255", VIOLET = "118, 78, 255";
   var FONT = "11px 'Instrument Sans', 'Segoe UI', sans-serif";
-  var XMAS_DOTS = document.documentElement.classList.contains("xmas") &&
-    ["255, 60, 90", "50, 230, 130", "255, 200, 60", "60, 200, 255"];   // red, green, gold, ice
 
   var canvas = document.createElement("canvas");
   canvas.className = "mc-canvas";   // styles.css hides it on phones on 17 November (keys go there)
@@ -1015,9 +1012,7 @@ function monteCarlo(box, pointerEl, before) {
     var n = Math.ceil((x1 - x0) / STEP), y = y0, pts = [y];
     var sd = sigma * span / Math.sqrt(n), drift = -mu * span / n;
     for (var i = 0; i < n; i++) { y += drift + sd * gauss(); pts.push(y); }
-    // Christmas mode: about half of the path heads get a festive colour.
-    var c = XMAS_DOTS && Math.random() < 0.5 ? XMAS_DOTS[Math.floor(Math.random() * 4)] : "";
-    return { pts: pts, len: 0, age: 0, done: false, c: c };
+    return { pts: pts, len: 0, age: 0, done: false };
   }
 
   function update(dt) {
@@ -1084,8 +1079,8 @@ function monteCarlo(box, pointerEl, before) {
       ctx.stroke();
       if (!p.done) {   // bright head while the path is still drawing
         var i2 = Math.floor(p.len);
-        var r = p.c ? 2.5 : 1.5;
-        ctx.fillStyle = p.c ? "rgb(" + p.c + ")" : "rgba(" + INK + ", 0.95)";
+        var r = 1.5;
+        ctx.fillStyle = "rgba(" + INK + ", 0.95)";
         ctx.fillRect(x0 + i2 * STEP - r, p.pts[i2] - r, r * 2, r * 2);
       }
     });

@@ -336,19 +336,6 @@ a:focus-visible {
   text-shadow: 0 0 12px rgba(255, 200, 61, 0.55);
 }
 .newyear .hero-greeting--newyear { display: block; }
-/* Christmas greeting: quiet, top-left corner of the hero under the nav */
-.xmas .hero-greeting--xmas {
-  display: block;
-  position: absolute;
-  top: 108px;
-  left: 32px;
-  margin: 0;
-  font-size: 12px;
-  color: var(--text);
-  opacity: 0.45;
-  text-shadow: none;
-}
-.newyear .hero-greeting--xmas { display: none; }
 /* 17 November on phones: the keys take the strip at the bottom of the hero where
    the Monte Carlo chart normally sits, so the chart is hidden for that day.
    ponytail: the hidden chart keeps animating; pause it in script.js if that matters. */
